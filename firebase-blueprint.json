@@ -1,0 +1,117 @@
+{
+  "entities": {
+    "citizen": {
+      "title": "Citizen Profile",
+      "description": "Citizen profiles registered in the portal with their phone number",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "phone": { "type": "string", "description": "10-digit mobile number" },
+        "aadhaar": { "type": "string" },
+        "village": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "phone"]
+    },
+    "application": {
+      "title": "Application Record",
+      "description": "Welfare scheme or certificate service applications submitted by citizens",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique application ID, e.g., AP-SCH-1234 or AP-CERT-5678" },
+        "type": { "type": "string", "enum": ["Scheme", "Certificate"] },
+        "itemName": { "type": "string", "description": "Name of the requested scheme or certificate" },
+        "applicantName": { "type": "string" },
+        "applicantPhone": { "type": "string" },
+        "dateApplied": { "type": "string", "format": "date" },
+        "status": { "type": "string", "enum": ["Pending", "Under Verification", "Approved", "Rejected"] },
+        "remarks": { "type": "string" },
+        "userId": { "type": "string", "description": "Authenticated Firebase User ID of the applicant" },
+        "timeline": {
+          "type": "array",
+          "description": "List of historical status updates and events for the application tracker"
+        }
+      },
+      "required": ["id", "type", "itemName", "applicantName", "applicantPhone", "dateApplied", "status"]
+    },
+    "grievance": {
+      "title": "Grievance Document",
+      "description": "Citizen grievance / complaint lodged in the portal",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "description": "Unique grievance tracker ID, e.g., AP-GRV-8273" },
+        "name": { "type": "string" },
+        "phone": { "type": "string" },
+        "category": { "type": "string" },
+        "description": { "type": "string" },
+        "dateSubmitted": { "type": "string", "format": "date" },
+        "image": { "type": "string", "description": "Optional Base64 string of the uploaded photo proof" },
+        "status": { "type": "string", "enum": ["Pending", "Under Verification", "Approved", "Rejected"] },
+        "remarks": { "type": "string" },
+        "userId": { "type": "string", "description": "Authenticated Firebase User ID of the citizen" }
+      },
+      "required": ["id", "name", "phone", "category", "description", "dateSubmitted", "status"]
+    },
+    "scheme": {
+      "title": "Welfare Scheme Details",
+      "description": "Welfare scheme details administered by AP departments",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "category": { "type": "string" },
+        "eligibility": { "type": "array" },
+        "benefits": { "type": "string" },
+        "requiredDocuments": { "type": "array" },
+        "description": { "type": "string" },
+        "officialMinister": { "type": "string" },
+        "budget": { "type": "string" },
+        "lastUpdatedDate": { "type": "string" },
+        "officialWebsiteLink": { "type": "string" },
+        "isLatest": { "type": "boolean" },
+        "popularity": { "type": "number" },
+        "type": { "type": "string", "enum": ["State", "Central"] },
+        "fullDescription": { "type": "string" },
+        "applicationSteps": { "type": "array" }
+      },
+      "required": ["id", "name", "category", "description"]
+    },
+    "user": {
+      "title": "User Profile Info",
+      "description": "Registered user accounts with full names, emails, and login timestamps",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string" },
+        "fullName": { "type": "string" },
+        "email": { "type": "string" },
+        "passwordHash": { "type": "string", "description": "Managed securely by Firebase Authentication" },
+        "emailVerified": { "type": "boolean" },
+        "createdAt": { "type": "string" },
+        "lastLoginAt": { "type": "string" }
+      },
+      "required": ["uid", "fullName", "email", "emailVerified", "createdAt", "lastLoginAt"]
+    }
+  },
+  "firestore": {
+    "users/{userId}": {
+      "schema": "user",
+      "description": "User profiles with registration and session data"
+    },
+    "citizens/{userId}": {
+      "schema": "citizen",
+      "description": "Registration details for citizens in the portal"
+    },
+    "applications/{applicationId}": {
+      "schema": "application",
+      "description": "Scheme and certificate service applications"
+    },
+    "grievances/{grievanceId}": {
+      "schema": "grievance",
+      "description": "Grievance records submitted by citizens"
+    },
+    "schemes/{schemeId}": {
+      "schema": "scheme",
+      "description": "AP scheme records"
+    }
+  }
+}

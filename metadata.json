@@ -1,0 +1,8 @@
+{
+  "name": "Smart Sachivalayam Assistant & Portal",
+  "description": "An AI-powered digital platform helper for Andhra Pradesh residents to easily explore welfare schemes, track applications, apply for certificate services, submit grievances, and receive instant support.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
